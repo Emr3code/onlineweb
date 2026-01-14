@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>emr3code | E-Ticaret</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="notification-container"></div>
+
+    <header class="navbar">
+        <div class="logo" onclick="app.navigate('home')">emr3<span class="highlight">code</span></div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Ürün ara..." autocomplete="off">
+                <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div id="searchResults" class="search-results">
+                <ul id="resultsList"></ul>
+            </div>
+        </div>
+
+        <div class="user-panel">
+            <button id="themeToggle" class="theme-btn"><i class="fa-solid fa-moon"></i></button>
+            
+            <div class="cart-icon" onclick="app.navigate('cart')">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount" class="badge">0</span>
+            </div>
+
+            <div class="user-info" id="userMenuTrigger">
+                <span class="user-name">emr3code</span>
+                <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                
+                <div class="dropdown-menu">
+                    <a href="#" onclick="app.navigate('settings')"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                    <a href="#" onclick="app.navigate('cart')"><i class="fa-solid fa-box-open"></i> Sepetim</a>
+                    <a href="#" onclick="app.navigate('favorites')"><i class="fa-solid fa-heart"></i> Favoriler</a>
+                    <div class="divider"></div>
+                    <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Çıkış</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="filter-group">
+                <h3>Kategoriler</h3>
+                <ul>
+                    <li class="active-filter" onclick="app.filterByCategory('all', this)">Tümü</li>
+                    <li onclick="app.filterByCategory('Teknoloji', this)">Teknoloji</li>
+                    <li onclick="app.filterByCategory('Giyim', this)">Giyim</li>
+                    <li onclick="app.filterByCategory('Aksesuar', this)">Aksesuar</li>
+                    <li onclick="app.filterByCategory('Oyun', this)">Oyun & Hobi</li>
+                </ul>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Fiyat Aralığı</h3>
+                <input type="range" id="priceRange" min="0" max="50000" step="500" value="50000">
+                <div class="price-labels">
+                    <span>0 TL</span>
+                    <span id="priceValue">50.000 TL</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="home-page" class="page-section active">
+                <div class="section-header">
+                    <h2 id="listingTitle">Tüm Ürünler</h2>
+                    <span id="resultCount" class="text-muted">Yükleniyor...</span>
+                </div>
+                <div id="productGrid" class="product-grid"></div>
+            </section>
+
+            <section id="cart-page" class="page-section hidden">
+                </section>
+
+            <section id="favorites-page" class="page-section hidden">
+                <div class="section-header"><h2>Favorilerim</h2></div>
+                <div class="empty-state">
+                    <i class="fa-solid fa-heart-crack"></i>
+                    <p>Henüz favori ürün eklemediniz.</p>
+                </div>
+            </section>
+
+            <section id="settings-page" class="page-section hidden">
+                <div class="section-header">
+                    <h2>Hesap Ayarları</h2>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-card profile-summary">
+                        <div class="big-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h3 id="profileNameDisplay">emr3code</h3>
+                        <p class="text-muted">Yazılım Geliştirici</p>
+                        <button class="outline-btn">Fotoğraf Yükle</button>
+                    </div>
+
+                    <div class="settings-card form-area">
+                        <h3>Profil Bilgileri</h3>
+                        
+                        <div class="form-group">
+                            <label>Kullanıcı Adı</label>
+                            <input type="text" id="inputName" value="emr3code">
+                        </div>
+
+                        <div class="form-group">
+                            <label>E-Posta Adresi</label>
+                            <input type="email" id="inputEmail" value="emr3code@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="text" value="+90 555 000 00 00">
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <h3>Tercihler</h3>
+                        <div class="toggle-group">
+                            <span>Bildirimleri Aç</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <button onclick="app.saveSettings()" class="primary-btn save-btn">Değişiklikleri Kaydet</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
