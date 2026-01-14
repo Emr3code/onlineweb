@@ -54,3 +54,9 @@ emr3code-ecommerce/
 ├── style.css       # Tüm tasarımsal özellikler ve responsive kurallar
 ├── script.js       # Uygulama motoru (State, Event Listeners, Render Logic)
 └── README.md       # Proje dokümantasyonu
+```
+
+## 👨‍💻 Geliştirici
+**Recep Emre Kayapınar (emr3code) Software Development Student**
+
+*Bu proje, modern Frontend geliştirme tekniklerini, algoritma kurma becerisini ve saf JavaScript'in gücünü göstermek amacıyla geliştirilmiştir.*
